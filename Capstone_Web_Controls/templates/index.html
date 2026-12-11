@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#161e2b">
+    <title>Water Drop Module | Operations Dashboard</title>
+    <link rel="icon" href="/static/firefighter-emblem.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page-accent" aria-hidden="true"></div>
+
+<main class="shell">
+
+    <header class="hero">
+        <div class="hero-noise" aria-hidden="true"></div>
+
+        <div class="hero-top">
+            <div class="brand">
+                <div class="brand-mark">
+                    <img
+                        src="/static/firefighter-emblem.svg"
+                        alt="Firefighter helmet and flame emblem"
+                        width="66"
+                        height="66"
+                    >
+                </div>
+
+                <div>
+                    <p class="brand-kicker">
+                        FIRE RESPONSE SYSTEMS
+                        <span class="brand-slash">/</span>
+                        CAPSTONE
+                    </p>
+
+                    <p class="brand-name">
+                        WATER DROP <span>MODULE</span>
+                    </p>
+                </div>
+            </div>
+
+            <span class="prototype-pill">
+                <span class="prototype-dot" aria-hidden="true"></span>
+                LOCAL PROTOTYPE
+            </span>
+        </div>
+
+        <div class="hero-content">
+            <p class="section-label">
+                <span class="tiny-line"></span>
+                OPERATIONS CENTER
+            </p>
+
+            <h1>
+                Telemetry &amp; <em>Hatch Control</em>
+            </h1>
+
+            <p class="hero-description">
+                Monitor the module's sensor readings and remotely
+                control payload deployment from one interface.
+            </p>
+        </div>
+
+       
+    </header>
+
+
+    <!-- SYSTEM CONNECTION -->
+
+    <section
+        class="system-strip"
+        aria-label="System connection status">
+
+        <div class="system-strip-label">
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong>SYSTEM CONNECTION</strong>
+        </div>
+
+        <p id="connection" class="connection">
+            Loading system status...
+        </p>
+
+        <span class="refresh-note">
+            AUTO-REFRESH <b>2s</b>
+        </span>
+    </section>
+
+
+    <!-- LIVE TELEMETRY -->
+
+    <div class="section-heading">
+        <div>
+            <p class="overline">01 / LIVE DATA</p>
+            <h2>Module overview</h2>
+        </div>
+
+        <span class="section-side-note">
+            LATEST REPORTED VALUES
+        </span>
+    </div>
+
+    <section
+        class="telemetry-grid"
+        aria-label="Live telemetry">
+
+        <!-- Ultrasonic Sensor -->
+
+        <article class="telemetry-card distance-card">
+            <div class="card-topline">
+                <div class="card-icon" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="M12 3v5m0 8v5M3 12h5m8 0h5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M4.2 4.2l3.2 3.2m9.2 9.2 3.2 3.2M19.8 4.2l-3.2 3.2m-9.2 9.2-3.2 3.2"/>
+                    </svg>
+                </div>
+
+                <span class="card-index">TELEMETRY 01</span>
+            </div>
+
+            <p class="metric-label">
+                ULTRASONIC DISTANCE
+            </p>
+
+            <p id="distance" class="metric-value">
+                -- cm
+            </p>
+
+            <div class="metric-bottom">
+                <div class="metric-mini-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <p id="sensorTime" class="metric-time">
+                    No readings yet
+                </p>
+            </div>
+        </article>
+
+
+        <!-- Hatch Status -->
+
+        <article class="telemetry-card hatch-card">
+            <div class="card-topline">
+                <div class="card-icon" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect
+                            x="4"
+                            y="10"
+                            width="16"
+                            height="11"
+                            rx="2"/>
+
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                        <circle cx="12" cy="15.3" r="1"/>
+                        <path d="M12 16.3v1.4"/>
+                    </svg>
+                </div>
+
+                <span class="card-index">
+                    TELEMETRY 02
+                </span>
+            </div>
+
+            <p class="metric-label">
+                HATCH STATUS
+            </p>
+
+            <div class="hatch-state-row">
+                <span
+                    class="hatch-state-dot"
+                    aria-hidden="true">
+                </span>
+
+                <p
+                    id="hatch"
+                    class="metric-value hatch-value">
+                    UNKNOWN
+                </p>
+            </div>
+
+            <div class="metric-bottom hatch-bottom">
+                <span class="reported-label">
+                    SLAVE REPORTED STATE
+                </span>
+
+                <p id="hatchTime" class="metric-time">
+                    No events yet
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+
+    <!-- HATCH CONTROLS -->
+
+    <div class="section-heading control-heading">
+        <div>
+            <p class="overline">02 / ACTUATION</p>
+            <h2>Remote hatch control</h2>
+        </div>
+
+        <span class="section-side-note">
+            MASTER → LoRa → SLAVE
+        </span>
+    </div>
+
+    <section
+        class="control-panel"
+        aria-label="Hatch commands">
+
+        <div class="control-copy">
+            <div class="control-heading-inline">
+                <div class="control-icon" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                        <path d="M9 12h6m-3-3v6"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Payload release</h3>
+                    <p>
+                        Send a command to the hatch mechanism.
+                    </p>
+                </div>
+            </div>
+
+            <div class="safety-note">
+                <span aria-hidden="true">!</span>
+                Commands require confirmation. A reported timeout
+                does not establish whether the hatch physically moved.
+            </div>
+        </div>
+
+        <div class="control-actions">
+            <div class="buttons">
+
+                <!-- Open Hatch Button -->
+
+                <button
+                    id="openButton"
+                    type="button"
+                    class="action-button open-button"
+                    disabled>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <rect x="5" y="10" width="14" height="11" rx="2"/>
+                        <path d="M9 10V7a4 4 0 1 1 8 0"/>
+                    </svg>
+
+                    <span>Open Hatch</span>
+
+                    <span
+                        class="button-arrow"
+                        aria-hidden="true">
+                        ↗
+                    </span>
+                </button>
+
+
+                <!-- Close Hatch Button -->
+
+                <button
+                    id="closeButton"
+                    type="button"
+                    class="action-button close-button secondary"
+                    disabled>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <rect x="5" y="10" width="14" height="11" rx="2"/>
+                        <path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+                    </svg>
+
+                    <span>Close Hatch</span>
+
+                    <span
+                        class="button-arrow"
+                        aria-hidden="true">
+                        ↗
+                    </span>
+                </button>
+            </div>
+
+            <div class="command-feedback">
+                <span
+                    class="feedback-icon"
+                    aria-hidden="true">
+                    ●
+                </span>
+
+                <p
+                    id="commandStatus"
+                    role="status"
+                    aria-live="polite">
+                    Controls unavailable until live telemetry is detected.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DATABASE HISTORY -->
+
+    <div class="section-heading readings-heading">
+        <div>
+            <p class="overline">03 / DATABASE</p>
+            <h2>Measurement history</h2>
+        </div>
+
+        <span class="section-side-note">
+            LATEST 10 RECORDS
+        </span>
+    </div>
+
+    <section
+        class="history-panel"
+        aria-label="Recent measurements">
+
+        <div class="history-header">
+            <div>
+                <span
+                    class="history-indicator"
+                    aria-hidden="true">
+                </span>
+
+                <span>RECENT SENSOR READINGS</span>
+            </div>
+
+            <span class="history-db-name">
+                capstone_db
+            </span>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>RECORDED TIMESTAMP</th>
+                        <th>DISTANCE <span>(CM)</span></th>
+                    </tr>
+                </thead>
+
+                <tbody id="history">
+                    <tr>
+                        <td colspan="2">
+                            Waiting for readings...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <span>
+            DRONE WATER DROP MODULE
+            <span class="footer-separator">/</span>
+            CAPSTONE PROJECT
+        </span>
+
+        <span>
+            Local prototype
+            <span class="footer-separator">·</span>
+            Servo acknowledgements are not independent
+            position verification.
+        </span>
+    </footer>
+
+</main>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
